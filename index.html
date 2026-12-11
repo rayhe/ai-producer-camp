@@ -180,6 +180,18 @@
   .handout .hext,.handout .hstuck{font-size:14px;background:#f4efe6;border-radius:6px;padding:8px 12px;margin-top:10px}
   .handout .hstuck{background:#eef4ee}
 .htear{border-top:2px dashed #8a8578;margin-top:10px;padding-top:8px;font-size:14px;background:#fbf8f1;border-radius:0 0 6px 6px;padding:8px 12px 10px}
+
+  /* print: instructor paper copies (run sheet, handouts, safety plan) */
+  @media print{
+    header.site,.hero,.hero-actions{display:none}
+    #faq ~ section:not(#contact){display:none}
+    body{font-size:12pt;background:#fff}
+    section{padding:18px 0}
+    table{font-size:10.5pt}
+    tr{break-inside:avoid}
+    h2,h3{break-after:avoid}
+    a{color:inherit;text-decoration:none}
+  }
 </style>
 </head>
 <body>
@@ -268,7 +280,7 @@
     <p class="lede">Week 1 is <strong>Ground Truth</strong>, going into the field and the workshop to gather and check what AI can't. Week 2 is <strong>The Producer's Chair</strong>, directing AI tools on real projects and owning every result. Every day names the weakness it attacks, runs a 60-minute instructor-led lesson with a minute-by-minute run-of-show, and continues into a 45-minute self-directed project block with a printed handout. AI tools are used daily, always as the assistant, never the author.</p>
 
     <h3>Instructor run sheet: all ten days on one screen</h3>
-    <p class="note">Print this table and tape it inside the instructor folder. Each day is the same shape: 30 minutes of prep by one person, a 60-minute instructor-led lesson (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file), then a 45-minute self-directed project block run from the printed handout while the instructor supervises silently in the same room. The full minute-by-minute plan, exact materials list, and prep checklist for each day follow below; this sheet is the map, not a replacement.</p>
+    <p class="note">Print this table and tape it inside the instructor folder (the print stylesheet drops the nav and the audit appendix, so the paper copy is the camp plan, not the iteration history). Each day is the same shape: 30 minutes of prep by one person, a 60-minute instructor-led lesson (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file), then a 45-minute self-directed project block run from the printed handout while the instructor supervises silently in the same room. The full minute-by-minute plan, exact materials list, and prep checklist for each day follow below; this sheet is the map, not a replacement.</p>
     <table>
       <thead><tr><th>Day</th><th>60-minute lesson</th><th>Self-directed block handout</th><th>Prep in 30 minutes or less</th></tr></thead>
       <tbody>
