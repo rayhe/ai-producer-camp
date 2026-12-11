@@ -189,6 +189,8 @@
   .runsheet tbody tr:last-child td{border-bottom:none}
   .runsheet td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--accent);white-space:nowrap}
   .runsheet td:nth-child(2){font-weight:600}
+  .runsheet a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+  .day,.handout{scroll-margin-top:24px}
   @media print{.runsheet{min-width:0}}
 
   /* print: instructor paper copies (run sheet, handouts, safety plan) */
@@ -290,20 +292,20 @@
     <p class="lede">Week 1 is <strong>Ground Truth</strong>, going into the field and the workshop to gather and check what AI can't. Week 2 is <strong>The Producer's Chair</strong>, directing AI tools on real projects and owning every result. Every day names the weakness it attacks, runs a 60-minute instructor-led lesson with a minute-by-minute run-of-show, and continues into a 45-minute self-directed project block with a printed handout. AI tools are used daily, always as the assistant, never the author.</p>
 
     <h3>Instructor run sheet: all ten days on one screen</h3>
-    <p class="note">Print this table and tape it inside the instructor folder (the print stylesheet drops the nav and the audit appendix, so the paper copy is the camp plan, not the iteration history). Each day is the same shape: 30 minutes of prep by one person, a 60-minute instructor-led lesson (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file), then a 45-minute self-directed project block run from the printed handout while the instructor supervises silently in the same room. The full minute-by-minute plan, exact materials list, and prep checklist for each day follow below; this sheet is the map, not a replacement.</p>
+    <p class="note">Print this table and tape it inside the instructor folder (the print stylesheet drops the nav and the audit appendix, so the paper copy is the camp plan, not the iteration history). Each day is the same shape: 30 minutes of prep by one person, a 60-minute instructor-led lesson (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file), then a 45-minute self-directed project block run from the printed handout while the instructor supervises silently in the same room. The full minute-by-minute plan, exact materials list, and prep checklist for each day follow below; this sheet is the map, not a replacement. On screen, each lesson name jumps to that day plan and each handout name jumps to that handout, so the instructor never scrolls the full page mid-lesson to find today.</p>
     <div class="runsheet-wrap"><table class="runsheet" id="instructor-run-sheet">
       <thead><tr><th>Day</th><th>60-minute lesson</th><th>Self-directed block handout</th><th>Prep in 30 minutes or less</th></tr></thead>
       <tbody>
-        <tr><td>Day 1 · Monday</td><td>The Blind Taste Test</td><td>60 min lesson, then 45 min self-directed block: Failure Autopsy</td><td>Pull Day 1 box; stage journals, pens, AI Fail binders, answer cards</td></tr>
-        <tr><td>Day 2 · Tuesday</td><td>Data Safari</td><td>60 min lesson, then 45 min self-directed block: The Labeler</td><td>Pull Day 2 box; charge cameras, load tally sheets on 3 field clipboards, chalk boundary</td></tr>
-        <tr><td>Day 3 · Wednesday</td><td>The Verification Bureau</td><td>60 min lesson, then 45 min self-directed block: The Verdict Report</td><td>Pull Day 3 box; stack claim-confidence sheets, confirm 3 field clipboards in kits</td></tr>
-        <tr><td>Day 4 · Thursday</td><td>Sensors and Signal</td><td>60 min lesson, then 45 min self-directed block: The Sensor Read</td><td>Pull Day 4 box; test solder station and extractor, stage burn kit, post rotation order</td></tr>
-        <tr><td>Day 5 · Friday</td><td>Fabrication Friday</td><td>60 min lesson, then 45 min self-directed block: The Fix Page</td><td>Pull Day 5 box; check printer beds and filament, pin sensor charts for harvest</td></tr>
-        <tr><td>Day 6 · Monday</td><td>The Interview Room</td><td>60 min lesson, then 45 min self-directed block: Moment Marker</td><td>Pull Day 6 box; confirm briefed guest, stage recorders and question-craft sheets</td></tr>
-        <tr><td>Day 7 · Tuesday</td><td>Robotics Gauntlet</td><td>60 min lesson, then 45 min self-directed block: Crash Report</td><td>Pull Day 7 box; charge 3 rover kits, print AI predicted route, lay out course</td></tr>
-        <tr><td>Day 8 · Wednesday</td><td>The Taste Panel</td><td>60 min lesson, then 45 min self-directed block: The QC Gate</td><td>Pull Day 8 box; clear wall space, stage gate sheets and truth rubric</td></tr>
-        <tr><td>Day 9 · Thursday</td><td>Ship Day</td><td>60 min lesson, then 45 min self-directed block: The Credit Roll</td><td>Pull Day 9 box; post ship list, stage portfolio folders at seats</td></tr>
-        <tr><td>Day 10 · Friday</td><td>Showcase</td><td>60 min lesson, then 45 min self-directed block: The Final Polish</td><td>Pull Day 10 box; stage 12 gallery stations, printed programs at door table</td></tr>
+        <tr><td>Day 1 · Monday</td><td><a href="#day-1">The Blind Taste Test</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-1">Failure Autopsy</a></td><td>Pull Day 1 box; stage journals, pens, AI Fail binders, answer cards</td></tr>
+        <tr><td>Day 2 · Tuesday</td><td><a href="#day-2">Data Safari</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-2">The Labeler</a></td><td>Pull Day 2 box; charge cameras, load tally sheets on 3 field clipboards, chalk boundary</td></tr>
+        <tr><td>Day 3 · Wednesday</td><td><a href="#day-3">The Verification Bureau</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-3">The Verdict Report</a></td><td>Pull Day 3 box; stack claim-confidence sheets, confirm 3 field clipboards in kits</td></tr>
+        <tr><td>Day 4 · Thursday</td><td><a href="#day-4">Sensors and Signal</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-4">The Sensor Read</a></td><td>Pull Day 4 box; test solder station and extractor, stage burn kit, post rotation order</td></tr>
+        <tr><td>Day 5 · Friday</td><td><a href="#day-5">Fabrication Friday</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-5">The Fix Page</a></td><td>Pull Day 5 box; check printer beds and filament, pin sensor charts for harvest</td></tr>
+        <tr><td>Day 6 · Monday</td><td><a href="#day-6">The Interview Room</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-6">Moment Marker</a></td><td>Pull Day 6 box; confirm briefed guest, stage recorders and question-craft sheets</td></tr>
+        <tr><td>Day 7 · Tuesday</td><td><a href="#day-7">Robotics Gauntlet</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-7">Crash Report</a></td><td>Pull Day 7 box; charge 3 rover kits, print AI predicted route, lay out course</td></tr>
+        <tr><td>Day 8 · Wednesday</td><td><a href="#day-8">The Taste Panel</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-8">The QC Gate</a></td><td>Pull Day 8 box; clear wall space, stage gate sheets and truth rubric</td></tr>
+        <tr><td>Day 9 · Thursday</td><td><a href="#day-9">Ship Day</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-9">The Credit Roll</a></td><td>Pull Day 9 box; post ship list, stage portfolio folders at seats</td></tr>
+        <tr><td>Day 10 · Friday</td><td><a href="#day-10">Showcase</a></td><td>60 min lesson, then 45 min self-directed block: <a href="#handout-10">The Final Polish</a></td><td>Pull Day 10 box; stage 12 gallery stations, printed programs at door table</td></tr>
       </tbody>
     </table></div>
     <p class="note">If prep runs past 30 minutes on any day, that is a defect in the day box, not in the instructor: note it on the day sheet, and the box gets re-kitted at the next Session Zero before another session runs.</p>
@@ -315,7 +317,7 @@
     <p class="note" style="margin-bottom:18px">Each day is one 60-minute instructor-led lesson with a minute-by-minute run-of-show, followed by a 45-minute self-directed project block campers complete from a printed handout, in the same room. The block needs no adult instruction: the handout, the answer key, and the wall rubric do the teaching, and the instructor stays in the room, silent, supervising. Every day also lists its exact materials and a prep checklist completable by one person in 30 minutes.</p>
     <div class="days">
 
-      <article class="day">
+      <article class="day" id="day-1">
         <span class="dnum">Day 1 · Monday</span>
         <h4>The Blind Taste Test</h4>
         <table class="run">
@@ -353,7 +355,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "Failure Autopsy" (full text in §03b below). Campers watch the pre-recorded teardown of the two real AI disasters specified in the handout, add three more from the printed AI Fail binder to their journals, and finish the checklist's Day 1 items. Answer key lives in the instructor folder; the rubric poster answers the hard questions once it is finished, in the lesson on schedule and in the last 10 minutes of the project block under the cut, so until then a stuck camper asks the instructor.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-2">
         <span class="dnum">Day 2 · Tuesday</span>
         <h4>Data Safari</h4>
         <table class="run">
@@ -393,7 +395,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "The Labeler" (full text in §03b below). Finish labeling your 20 flagged photos on the contact-sheet, QC a partner's sheet, and write one paragraph, "what the model missed and why." Answer key: the common misses are backlit leaves and damaged plants; the poster has the checklist. At block end, crew collects the 12 red pens from the team tables back into the Day 2 box, pulls the 3 SD cards from the readers back into their cameras on the labeled charging tray, unplugs the 3 USB SD card readers from the reader laptops and returns them to the equipment shelf (their Session Zero staging home; Friday's print station needs one of them), and returns the 3 reader laptops to the laptop cart, plugged in to charge.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-3">
         <span class="dnum">Day 3 · Wednesday</span>
         <h4>The Verification Bureau</h4>
         <table class="run">
@@ -425,7 +427,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "The Verdict Report" (full text in §03b below). Write the verdict report on the template: claim, verdict, evidence, source line. Answer key is the instructor's pre-verification sheet; it stays in the instructor folder.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-4">
         <span class="dnum">Day 4 · Thursday</span>
         <h4>Sensors and Signal</h4>
         <table class="run">
@@ -464,7 +466,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "The Sensor Read" (full text in §03b below). Write five sentences: "why fresh measured data beats a fluent prediction." Hand-graph the first 15 minutes of readings from this morning's deploy. Seniors compute the forecast error; juniors mark the high and low, then pin the hand-graphed sensor chart to the wall at the block's end. At block end, crew collects the 12 plastic graphing rulers from the stations back into the Day 4 box at the instructor table (prep laid them out from that box; this is the step that returns them), so the next session's Day 4 prep finds them where the checklist says they are, not scattered across the stations. Tonight's-low predictions, written on the overnight log chart issued at the handoff, get checked at Friday's opening harvest-and-graph.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-5">
         <span class="dnum">Day 5 · Friday</span>
         <h4>Fabrication Friday</h4>
         <table class="run">
@@ -513,7 +515,7 @@
     <p class="note" style="margin-bottom:18px">Each day is one 60-minute instructor-led lesson with a minute-by-minute run-of-show, followed by a 45-minute self-directed project block campers complete from a printed handout, in the same room. The block needs no adult instruction: the handout, the answer key, and the wall rubric do the teaching, and the instructor stays in the room, silent, supervising. Every day also lists its exact materials and a prep checklist completable by one person in 30 minutes.</p>
     <div class="days">
 
-      <article class="day">
+      <article class="day" id="day-6">
         <span class="dnum">Day 6 · Monday</span>
         <h4>The Interview Room</h4>
         <table class="run">
@@ -552,7 +554,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "Moment Marker" (full text in §03b below). Transcribe the three marker moments (about 90 seconds of audio, roughly 15 to 20 lines on the card), mark the hesitations, the laughter, the follow-up that earned the story. The full 8 minutes is not the job; the markers are the skill. Write one paragraph: the moment the machine could never have gotten.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-7">
         <span class="dnum">Day 7 · Tuesday</span>
         <h4>Robotics Gauntlet</h4>
         <table class="run">
@@ -583,7 +585,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "Crash Report" (full text in §03b below). For each failure, the physical cause and the fix, in the team's own words. Seniors sketch the autonomous waypoint plan for Day 9.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-8">
         <span class="dnum">Day 8 · Wednesday</span>
         <h4>The Taste Panel</h4>
         <table class="run">
@@ -615,7 +617,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "The QC Gate" (full text in §03b below). Finish the QC-gate page with pass/fail examples from today's panels. Juniors write the examples; seniors write the "what we almost let through" case study. At block end, every camper hands their panel scorecard back to the instructor; the instructor circles the taste-panel award winners on the twelve cards and files them back in the Day 8 box, which sits at the instructor table all day (pulled there in the morning prep; the QC-gate templates have left it for the wall), so the instructor never leaves the room mid-block and the Friday award-card writing copies a written record, not a two-day-old memory. Then the instructor returns the 4 markers and the painter's tape roll to the equipment shelf. The markers go back last, after the award-winner circling, since the circling is the day's final marker work, so the next session's Day 8 prep pulls them off the shelf where the checklist says they are, not from beside the poster wall. At the Day 8 dismissal, the instructor relocks the Day 8 box in the storage closet, because the Day 10 prep asserts it was relocked there at the Day 8 dismissal and no step between the block end and Friday touches the box, so Friday's prep pulls it out of the closet where the checklist says it is, not from beside the instructor table.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-9">
         <span class="dnum">Day 9 · Thursday</span>
         <h4>Ship Day</h4>
         <table class="run">
@@ -648,7 +650,7 @@
         <div class="proj"><b>Project block (self-directed, 45 min)</b> · Handout: "The Credit Roll" (full text in §03b below). Polish the credit roll, finish the portfolio folder, rehearse the 60-second pitch each camper gives at their showcase station tomorrow, naming the cut feature out loud in one sentence so the spoken pitch matches the mounted credit roll. At block end, crew returns the 12 assembled folders to the labeled portfolio shelf, so Friday's prep finds them. While the campers work, the instructor fills in the showcase program master at the instructor table, the Day 10 box staged there in prep: the twelve stations in pitch order, each with camper first name, capstone title, and track, from the posted ship list and today's pitch-rehearsal pairs. Pitch order is the finish order of the first rehearsal round: as each pair finishes its first 60-second pitch, the instructor numbers their two stations on the master 1 through 12, so the gallery labels carry that station number, Friday's parent copies print from the same numbered master, and the Day 10 prep stages one folder per listed station. The first-names-only rule: anything another family can see (showcase programs, gallery labels, the mounted credit roll) carries first names only; full names appear only on take-home diplomas, the Airtable roster, and the pickup-authorization list. The instructor never leaves the room during the block; the filled-in master rides back in the Day 10 box, which returns to the storage closet after dismissal, so Friday's prep prints parent copies from a finished master, not a blank page.</div>
       </article>
 
-      <article class="day">
+      <article class="day" id="day-10">
         <span class="dnum">Day 10 · Friday</span>
         <h4>Showcase</h4>
         <table class="run">
@@ -690,7 +692,7 @@
     <p class="lede">The red team demanded handouts that exist, not handouts that are promised. Below is the full text of all ten: the one-page sheets campers work from in the 45-minute self-directed project block. Each names what the camper needs, what to do in 45 minutes, what to do if they finish early, and what to do if they get stuck. Every camper keeps a name-labeled portfolio folder on the room's portfolio shelf; each block ends with that day's artifact filed to its named home: the portfolio shelf (Days 2, 3, 5, 6, 7, and Day 9, when the assembled showcase portfolio goes back on the shelf for Friday's prep), the wall (Day 4's sensor chart, Day 8's QC gate; Day 4's deploy log sheet files to the portfolio shelf at the block's end), the camp journal (Day 1), or the backpack itself (Day 10, when the finished portfolio, journal, diploma, and award cards go home). The Day 1 handout teaches the scan-tab convention once, a sticky-note tab on a journal page that the instructor scans at pickup into the camper's QR-linked gallery, and the Day 1 lesson demos it at the flatbed scanner. Day 8's gates come off the wall into the folders at Day 9 prep, and Day 9's block assembles the full showcase portfolio from the folders prep staged at the seats (pulled off the shelf). Each also carries a perforated tear-off strip at the bottom: that day's dinner-table conversation card, the one question that rides home in the backpack. Nothing in any handout assumes a laptop; printed pages and the room's tools carry the whole block. The answer key for each sheet lives in the instructor folder, and the wall rubric answers the hard questions. The instructor stays in the room, silent, supervising, for the whole block. The silence rule binds the instructor, not the campers: the room runs on quiet voices, task words only, spoken to your partner or team and no one else, because five of the ten sheets (Days 3, 6, 8, 9, and 10) require campers to speak: the Day 3 team verdicts argued out loud, the Day 6 showcase intro read to a partner, the Day 8 gate drafts reviewed aloud, the Day 9 pitch rehearsed in pairs, and the Day 10 captions read aloud while neighbors help stations across the gallery. A handout that demands silence and speech at once cannot be followed, so those five sheets say so plainly and the other five stay silent.</p>
     <div class="grid">
 
-      <div class="card handout">
+      <div class="card handout" id="handout-1">
         <div class="role">Day 1 · project-block handout</div>
         <h3>Failure Autopsy</h3>
         <p class="hm"><b>You need:</b> the Day 1 journal page, the AI Fail binder at your team's table, your camp pen (staged at your seat with the journal on Day 1, kept all session). 45 minutes, silent work, same room. Room-only steps: the 0:00-0:10 teardown on the room screen. Everything else may finish at home in the journal. Scan-tab convention (taught once, used all session): a journal page you want in your QR-linked camp gallery gets a sticky-note scan-tab; the scan-tab pads live on the door table next to the flatbed scanner. At pickup, hand the journal to the instructor at the door; flagged pages scan at about 30 seconds a page into your gallery folder, and the journal goes back in your backpack.</p>
@@ -705,7 +707,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: when has a computer been confidently wrong in their job?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-2">
         <div class="role">Day 2 · project-block handout</div>
         <h3>The Labeler</h3>
         <p class="hm"><b>You need:</b> your printed 20-photo contact-sheet from this morning's safari (20 numbered thumbnails with label lines; this sheet is your label sheet), a red pen for QC marks. 45 minutes, silent work, same room. Room-only steps: the 0:20-0:30 QC swap (needs a partner) and the 0:40-0:45 shelf filing. Everything else may finish at home.</p>
@@ -720,7 +722,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what does a camera not see that your eyes do?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-3">
         <div class="role">Day 3 · project-block handout</div>
         <h3>The Verdict Report</h3>
         <p class="hm"><b>You need:</b> your remaining-claim cards, the verdict template, this morning's field notes. 45 minutes, same room, quiet voices: speak only to your team, task words only. Room-only steps: the 0:15-0:40 team assembly and the 0:40-0:45 shelf filing. The verdict drafting may finish at home with your verdict template (the two claim lines carry the claims; this morning's field notes carry the evidence); the claim cards stay with the team in the room.</p>
@@ -735,7 +737,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what is a fact they were told that turned out wrong, and how did they find out?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-4">
         <div class="role">Day 4 · project-block handout</div>
         <h3>The Sensor Read</h3>
         <p class="hm"><b>You need:</b> your deploy log sheet and graph chart from this morning's deploy (your sensor kit at your seat), the forecast sheet for your team table (one per table, shared by your team), a ruler (the clear 12-inch one in your sensor kit at your seat). 45 minutes, silent work, same room. Room-only steps: pinning the finished chart to the wall and filing the deploy log sheet at 0:45. Everything else may finish at home.</p>
@@ -750,7 +752,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: when did a measurement change their mind?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-5">
         <div class="role">Day 5 · project-block handout</div>
         <h3>The Fix Page</h3>
         <p class="hm"><b>You need:</b> the before-and-after portfolio page, your failure log sheet from this morning's test lab (staged at the team tables in prep, one per camper), your photo pair from the print station (your failed-print photo plus your pair's fixed-design photo, printed by the instructor in the block's first minutes), the captions pen, and one resealable bag (issued with the portfolio page at the handoff, for the 0:40-0:45 museum step). The queue board by the door holds one blank claim tag per pair. 45 minutes, silent work, same room. Room-only steps: the 0:30-0:40 queue-board check, the museum bagging, and the shelf filing at 0:40-0:45. The mounting and captions may finish at home.</p>
@@ -765,7 +767,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what is something a machine got wrong in their work, and who fixed it?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-6">
         <div class="role">Day 6 · project-block handout</div>
         <h3>Moment Marker</h3>
         <p class="hm"><b>You need:</b> your pair's recorder, its 2-way splitter, and its two paired camp earbuds from the labeled pair pouch paired with this recorder (the earbuds have ridden with this recorder since Session Zero, not in the Day 6 box: kept from the lesson, one earbud per camper; wipe yours with an alcohol wipe and return it to the labeled pair pouch at 0:45), the Moment Marker transcription card, your question-craft sheet from the lesson, your camp pen. On schedule your recorder holds your pair's 8-minute interview and nothing else, so scrub to the start and press play. If the guest was late and your pair is pair A, your recorder holds two interviews: the wave-1 peer interview first and the moved guest interview second, so scrub past the peer interview to the guest interview before you press play. 45 minutes, same room, quiet voices: speak only to your partner, task words only, except pair A at the guest table at the top of the block in the late case, while the other pairs keep earbuds in. The whole block is room-only: it needs the pair's recorder, so it never goes home.</p>
@@ -779,7 +781,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what is a question only a person could answer for them, never a chatbot?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-7">
         <div class="role">Day 7 · project-block handout</div>
         <h3>Crash Report</h3>
         <p class="hm"><b>You need:</b> the Crash Report log sheet, your team's debug notes. 45 minutes, silent work, same room. Room-only steps: the 0:40-0:45 shelf filing. Everything else may finish at home.</p>
@@ -794,7 +796,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what physical task looks easy and is actually hard?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-8">
         <div class="role">Day 8 · project-block handout</div>
         <h3>The QC Gate</h3>
         <p class="hm"><b>You need:</b> the QC-gate page template, your panel scorecard from today's taste panel. 45 minutes, same room, quiet voices: speak only to your partner or team, task words only. Room-only steps: the 0:30-0:40 pair review and the 0:40-0:45 wall posting. Your posted gate comes off the wall and into your portfolio folder at Day 9 prep.</p>
@@ -809,7 +811,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what is the difference between "correct" and "good" in their work?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-9">
         <div class="role">Day 9 · project-block handout</div>
         <h3>The Credit Roll</h3>
         <p class="hm"><b>You need:</b> the credit-roll template, your portfolio folder, the timer on your team's table. 45 minutes, same room, quiet voices: speak only to your partner or team, task words only. Room-only: the whole block. Your folder and your credit-roll template wait at your seat (staged in prep off the portfolio shelf); the rehearsal needs a partner; the block ends with every folder back on the shelf; never goes home.</p>
@@ -824,7 +826,7 @@
          <p class="htear"><b>Tear here at pickup.</b> Dinner-table card, one question for the ride home: Ask a grown-up: what is something they signed their name to and were proud to own?</p>
       </div>
 
-      <div class="card handout">
+      <div class="card handout" id="handout-10">
         <div class="role">Day 10 · project-block handout</div>
         <h3>The Final Polish</h3>
         <p class="hm"><b>You need:</b> your station, the gallery labels (first name only on every label, never your last name), your portfolio, the sticky-note pads at the gallery entrance. 45 minutes, same room, quiet voices: speak only to your partner or a station owner, task words only. The whole block is room-only; never goes home.</p>
