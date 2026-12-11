@@ -195,13 +195,17 @@
   @media (max-width:760px){html{scroll-padding-top:148px}}
   a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* run 1755: skip link + main landmark for keyboard and screen-reader readers */
+  .skip-link{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:0 0 8px 8px;font-size:14px}
+  .skip-link:focus{top:0}
+  #main:focus{outline:none}
   /* run 1754: every content table scrolls inside its own box on phones instead of widening the page */
   @media (max-width:760px){.weak,.sched,.budget,.api{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
   @media print{.runsheet{min-width:0}}
 
   /* print: instructor paper copies (run sheet, handouts, safety plan) */
   @media print{
-    header.site,.hero,.hero-actions{display:none}
+    header.site,.hero,.hero-actions,.skip-link{display:none}
     #faq ~ section:not(#contact){display:none}
     body{font-size:12pt;background:#fff}
     section{padding:18px 0}
@@ -213,6 +217,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site">
   <div class="wrap nav">
@@ -232,6 +237,7 @@
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="hero" id="top">
   <div class="wrap">
     <p class="kicker">Program proposal · Summer 2027 · Ages 10–14</p>
@@ -2206,6 +2212,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="site wrap">
   <span>GROUND TRUTH SUMMER CAMP · PROGRAM PROPOSAL · SUMMER 2027</span>
