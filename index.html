@@ -181,6 +181,16 @@
   .handout .hstuck{background:#eef4ee}
 .htear{border-top:2px dashed #8a8578;margin-top:10px;padding-top:8px;font-size:14px;background:#fbf8f1;border-radius:0 0 6px 6px;padding:8px 12px 10px}
 
+  /* instructor run sheet (run 1751: was the page's only unstyled table) */
+  .runsheet-wrap{overflow-x:auto;margin:14px 0 4px}
+  .runsheet{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+  .runsheet th,.runsheet td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+  .runsheet th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#f1ece3;color:var(--ink-soft)}
+  .runsheet tbody tr:last-child td{border-bottom:none}
+  .runsheet td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--accent);white-space:nowrap}
+  .runsheet td:nth-child(2){font-weight:600}
+  @media print{.runsheet{min-width:0}}
+
   /* print: instructor paper copies (run sheet, handouts, safety plan) */
   @media print{
     header.site,.hero,.hero-actions{display:none}
@@ -281,7 +291,7 @@
 
     <h3>Instructor run sheet: all ten days on one screen</h3>
     <p class="note">Print this table and tape it inside the instructor folder (the print stylesheet drops the nav and the audit appendix, so the paper copy is the camp plan, not the iteration history). Each day is the same shape: 30 minutes of prep by one person, a 60-minute instructor-led lesson (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file), then a 45-minute self-directed project block run from the printed handout while the instructor supervises silently in the same room. The full minute-by-minute plan, exact materials list, and prep checklist for each day follow below; this sheet is the map, not a replacement.</p>
-    <table>
+    <div class="runsheet-wrap"><table class="runsheet" id="instructor-run-sheet">
       <thead><tr><th>Day</th><th>60-minute lesson</th><th>Self-directed block handout</th><th>Prep in 30 minutes or less</th></tr></thead>
       <tbody>
         <tr><td>Day 1 · Monday</td><td>The Blind Taste Test</td><td>60 min lesson, then 45 min self-directed block: Failure Autopsy</td><td>Pull Day 1 box; stage journals, pens, AI Fail binders, answer cards</td></tr>
@@ -295,7 +305,7 @@
         <tr><td>Day 9 · Thursday</td><td>Ship Day</td><td>60 min lesson, then 45 min self-directed block: The Credit Roll</td><td>Pull Day 9 box; post ship list, stage portfolio folders at seats</td></tr>
         <tr><td>Day 10 · Friday</td><td>Showcase</td><td>60 min lesson, then 45 min self-directed block: The Final Polish</td><td>Pull Day 10 box; stage 12 gallery stations, printed programs at door table</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p class="note">If prep runs past 30 minutes on any day, that is a defect in the day box, not in the instructor: note it on the day sheet, and the box gets re-kitted at the next Session Zero before another session runs.</p>
 
     <div class="week-head">
