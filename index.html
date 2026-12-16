@@ -1950,6 +1950,56 @@
         <button type="button" id="lt-toggle">Start the hour</button>
         <button type="button" id="lt-reset" class="lt-ghost">Reset</button>
       </div>
+      <style>
+        .lesson-timer .lt-chime{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;cursor:pointer}
+        .lesson-timer .lt-chime input{width:20px;height:20px}
+        .lesson-timer.lt-flash{outline:3px solid var(--ink);outline-offset:2px}
+        @media print{.lesson-timer .lt-chime{display:none !important}}
+      </style>
+      <label class="lt-chime"><input type="checkbox" id="lt-chime"> Chime at segment changes, so the instructor hears 0:10, 0:40, 0:55, and 1:00 without watching the screen</label>
+      <script>
+      (function(){
+        var box=document.getElementById("lesson-timer"), seg=document.getElementById("lt-seg"),
+            toggle=document.getElementById("lt-toggle"), reset=document.getElementById("lt-reset"),
+            chime=document.getElementById("lt-chime"), audio=null, lock=null, last=seg.textContent;
+        function beep(){
+          try{
+            if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+            if(audio.state==="suspended") audio.resume();
+            [660,880].forEach(function(f,i){
+              var o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.18;
+              o.frequency.value=f; o.type="sine";
+              g.gain.setValueAtTime(0.0001,t);
+              g.gain.exponentialRampToValueAtTime(0.12,t+0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+              o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.18);
+            });
+          }catch(e){}
+        }
+        function wake(){
+          if(!("wakeLock" in navigator)) return;
+          navigator.wakeLock.request("screen").then(function(l){ lock=l; }).catch(function(){});
+        }
+        function unwake(){ if(lock){ lock.release().catch(function(){}); lock=null; } }
+        new MutationObserver(function(){
+          var now=seg.textContent;
+          if(now===last) return;
+          last=now;
+          if(now.indexOf("Ready.")===0) return;
+          box.classList.add("lt-flash");
+          setTimeout(function(){ box.classList.remove("lt-flash"); },1200);
+          if(chime.checked) beep();
+          if(now.indexOf("Hour complete.")===0) unwake();
+        }).observe(seg,{childList:true,characterData:true,subtree:true});
+        toggle.addEventListener("click",function(){
+          if(toggle.textContent==="Pause") wake(); else unwake();
+        });
+        reset.addEventListener("click",unwake);
+        document.addEventListener("visibilitychange",function(){
+          if(document.visibilityState==="visible" && toggle.textContent==="Pause") wake();
+        });
+      })();
+      </script>
       <script>
       (function(){
         var segs=[[0,"Segment 1 of 4: 0:00-0:10 open."],[600,"Segment 2 of 4: 0:10-0:40 main work."],[2400,"Segment 3 of 4: 0:40-0:55 verdict or build finish."],[3300,"Segment 4 of 4: 0:55-1:00 close and file."],[3600,"Hour complete. Move to the 45-minute self-directed block."]];
@@ -3489,6 +3539,9 @@
 </div>
 
 <section id="run-1850-audit"><p><b>Run 1850 audit: on-page lesson timer.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. The plan fixed the hour shape (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file) but gave the solo instructor no tool on the page to hold it: checking segment boundaries meant clock math or a phone, with twelve campers in the room. Added an on-page lesson timer in the 60-minute lesson section: one tap starts the hour, the display names the current segment, pause and reset are built in, it needs no account and no network after load, and print rules hide it from every paper copy. Insert-only edit; no existing text changed. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
+
+<section id="run-1851-audit"><p><b>Run 1851 audit: lesson timer chime and wake lock.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Run 1850 gave the solo instructor an on-page lesson timer, but it was silent and the screen could sleep mid-lesson: an instructor teaching twelve campers is watching the room, not the display, so the 0:10, 0:40, and 0:55 boundaries still needed eyes on a screen. Added an opt-in chime checkbox under the timer buttons (off by default, so a quiet room stays quiet), a brief outline flash on every segment change, and a screen wake lock held while the timer runs and released on pause, reset, or hour complete, re-acquired if the tab becomes visible again. The chime is two soft sine tones generated on the page, no audio file and no network. Insert-only edit; no existing text changed. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
+
 
 <section id="scanner-replug-fix"><p><b>Flagged and fixed in this pass.</b> The §08 equipment card states the flatbed scanner's cable "re-plugs into the laptop each morning," but the §04 day-grid 8:45 prep row, the canonical daily morning motion, named no step that performs it: Session Zero Hour 4 plugs the scanner in once, and the instructor laptop then leaves at every dismissal and arrives anew each morning, so the Day 1 scan-tab demo and the daily 11:15 pickup scans would have run on a cable nobody re-seated. The 8:45 row now names the re-plug at the door table as a staffed morning motion. Defect quoted: "its cable re-plugs into the laptop each morning".</p></section>
 <section id="qc-gate-fix"><p><b>Flagged and fixed in this pass.</b> The course materials used two names for the same artifact in the QC-gate thread: "Day 1 poster" (2 poster-wall references, 3 beside/posting references, 2 board references, and 1 general reference; 8 total) and "truth-rubric poster" (7 references). The seven truth-rubric poster references buy, stage, and hang the artifact; the eight Day 1-poster shorthands point to a different name, so a solo instructor building off materials or walls could look for the wrong poster. The materials-buy line, Session Zero inventory, and every wall/posting step now name the artifact as "truth-rubric poster" everywhere. Defect quoted: "Day 1 poster".</p></section>
