@@ -1198,6 +1198,19 @@
     h2,h3{break-after:avoid}
     a{color:inherit;text-decoration:none}
   }
+
+  /* run 1849: the audit appendix (body-level sections after the footer) is
+     optional proof trail, not required reading. Defer its rendering on screen
+     so the core plan paints first, and keep it out of every print packet:
+     packet rules hide main sections only, so the appendix used to print
+     behind every one-job packet. */
+  body>section{content-visibility:auto;contain-intrinsic-size:auto 480px}
+  .audit-divider{border-top:3px solid var(--ink);padding:40px 24px 8px}
+  .audit-divider h2{font-size:24px}
+  .audit-divider p{max-width:68ch;color:var(--ink-soft)}
+  @media print{
+    body>section,.audit-divider{display:none}
+  }
 </style>
 </head>
 <body>
@@ -3424,6 +3437,12 @@
   <span>GROUND TRUTH SUMMER CAMP · PROGRAM PROPOSAL · SUMMER 2027</span>
   <span>WALL OF ALMOST → PRODUCERS OF RECORD</span>
 </footer>
+
+<div class="wrap audit-divider" id="audit-appendix">
+  <p class="kicker">Audit appendix</p>
+  <h2>Optional proof trail, not required reading.</h2>
+  <p>The camp plan ends above. What follows is the dated audit trail behind it: every flagged inconsistency, correction, and re-check, kept public so any claim on this page can be traced. A parent, camper, or the one instructor teaching the session never needs to read it to run or judge the camp. Start instead with the <a href="#curriculum">ten-day curriculum</a>, the <a href="#day">60-minute lesson and one-adult safety plan</a>, or the <a href="#budget">solo-instructor budget</a>. Print packets and plain browser prints exclude this appendix.</p>
+</div>
 
 <section id="scanner-replug-fix"><p><b>Flagged and fixed in this pass.</b> The §08 equipment card states the flatbed scanner's cable "re-plugs into the laptop each morning," but the §04 day-grid 8:45 prep row, the canonical daily morning motion, named no step that performs it: Session Zero Hour 4 plugs the scanner in once, and the instructor laptop then leaves at every dismissal and arrives anew each morning, so the Day 1 scan-tab demo and the daily 11:15 pickup scans would have run on a cable nobody re-seated. The 8:45 row now names the re-plug at the door table as a staffed morning motion. Defect quoted: "its cable re-plugs into the laptop each morning".</p></section>
 <section id="qc-gate-fix"><p><b>Flagged and fixed in this pass.</b> The course materials used two names for the same artifact in the QC-gate thread: "Day 1 poster" (2 poster-wall references, 3 beside/posting references, 2 board references, and 1 general reference; 8 total) and "truth-rubric poster" (7 references). The seven truth-rubric poster references buy, stage, and hang the artifact; the eight Day 1-poster shorthands point to a different name, so a solo instructor building off materials or walls could look for the wrong poster. The materials-buy line, Session Zero inventory, and every wall/posting step now name the artifact as "truth-rubric poster" everywhere. Defect quoted: "Day 1 poster".</p></section>
