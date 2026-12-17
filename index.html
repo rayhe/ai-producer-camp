@@ -1945,7 +1945,7 @@
       <p class="kicker">Lesson timer, on this page</p>
       <div class="lt-clock" id="lt-clock">0:00</div>
       <p class="lt-seg" id="lt-seg" aria-live="polite">Ready. Segment 1 of 4: 0:00-0:10 open.</p>
-      <p class="lt-next">One tap at doors-open starts the hour. The display names the current segment (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file) so the solo instructor never does clock math mid-lesson or leaves twelve kids unwatched to check a phone. It runs entirely on this page, needs no account and no network after load, and never appears on paper copies. If the page reloads mid-hour, the clock restores itself to the right minute; tick the chime box again after a reload, because browsers only allow sound after a fresh tap. Pausing after the hour has already ended lands on Hour complete, never a Resume button past 60:00. If a phone call or system interruption suspends the chime sound at a boundary, that boundary tone is dropped rather than sounded late when sound returns, and repeated resume attempts share the same two-second deadline from the boundary, so a stale count never announces the wrong segment minutes after the fact.</p>
+      <p class="lt-next">One tap at doors-open starts the hour. The display names the current segment (0:00-0:10 open, 0:10-0:40 main work, 0:40-0:55 verdict or build finish, 0:55-1:00 close and file) so the solo instructor never does clock math mid-lesson or leaves twelve kids unwatched to check a phone. It runs entirely on this page, needs no account and no network after load, and never appears on paper copies. If the page reloads mid-hour, the clock restores itself to the right minute; tick the chime box again after a reload, because browsers only allow sound after a fresh tap. Pausing after the hour has already ended lands on Hour complete, never a Resume button past 60:00. If a phone call or system interruption suspends the chime sound at a boundary, that boundary tone is dropped rather than sounded late when sound returns, and repeated resume attempts share the same two-second deadline from the boundary, so a stale count never announces the wrong segment minutes after the fact. Unticking the chime box or tapping Reset silences a boundary tone at once, including tones already scheduled and one still waiting out its two-second resume window, so no tone sounds after the instructor has asked for quiet or restarted the hour.</p>
       <div class="lt-btns">
         <button type="button" id="lt-toggle">Start the hour</button>
         <button type="button" id="lt-reset" class="lt-ghost">Reset</button>
@@ -1961,8 +1961,11 @@
       (function(){
         var box=document.getElementById("lesson-timer"), seg=document.getElementById("lt-seg"),
             toggle=document.getElementById("lt-toggle"), reset=document.getElementById("lt-reset"),
-            chime=document.getElementById("lt-chime"), audio=null, lock=null, wantLock=false, last=seg.textContent;
-        function beep(n,askedAt){
+            chime=document.getElementById("lt-chime"), audio=null, lock=null, wantLock=false, last=seg.textContent, beepGen=0, active=[];
+        function silence(){ beepGen++; active.forEach(function(o){ try{ o.stop(); }catch(e){} }); active=[]; }
+        function beep(n,askedAt,gen){
+          if(gen===undefined) gen=beepGen;
+          if(gen!==beepGen) return;
           try{
             if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
             if(audio.state!=="running"){
@@ -1970,8 +1973,8 @@
               if(Date.now()-askedAt>2000) return;
               audio.resume().then(function(){
                 if(Date.now()-askedAt>2000) return;
-                if(audio.state==="running") beep(n,askedAt);
-                else setTimeout(function(){ beep(n,askedAt); },250);
+                if(audio.state==="running") beep(n,askedAt,gen);
+                else setTimeout(function(){ beep(n,askedAt,gen); },250);
               }).catch(function(){});
               return;
             }
@@ -1983,7 +1986,7 @@
               g.gain.setValueAtTime(0.0001,t);
               g.gain.exponentialRampToValueAtTime(0.12,t+0.02);
               g.gain.exponentialRampToValueAtTime(0.0001,t+dur-0.02);
-              o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur);
+              o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur); active.push(o); o.onended=function(){ var i=active.indexOf(o); if(i>=0) active.splice(i,1); };
             });
           }catch(e){}
         }
@@ -2011,7 +2014,7 @@
           if(now.indexOf("Hour complete.")===0) unwake();
         }).observe(seg,{childList:true,characterData:true,subtree:true});
         chime.addEventListener("change",function(){
-          if(!chime.checked) return;
+          if(!chime.checked){ silence(); return; }
           try{
             if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
             if(audio.state!=="running") audio.resume().catch(function(){});
@@ -2022,7 +2025,7 @@
             if(toggle.textContent==="Pause") wake(); else unwake();
           },0);
         });
-        reset.addEventListener("click",unwake);
+        reset.addEventListener("click",function(){ silence(); unwake(); });
         document.addEventListener("lt-restored-running",wake);
         document.addEventListener("visibilitychange",function(){
           if(document.visibilityState==="visible" && toggle.textContent==="Pause") wake();
@@ -3589,6 +3592,7 @@
 <section id="run-1856-audit"><p><b>Run 1856 audit: every segment boundary chimed the same two tones, so the instructor heard a boundary but not which one.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. The chime label promised the instructor would hear 0:10, 0:40, 0:55, and 1:00 without watching the screen, but beep() played the identical 660/880 two-tone pattern at all four boundaries: a solo instructor mid-circulation with twelve campers heard that something changed and still had to look at the display, or keep a mental count of chimes, to know whether main work was starting or the close-and-file segment was. The chime now counts the boundary: one tone entering Segment 2 at 0:10, two entering Segment 3 at 0:40, three entering Segment 4 at 0:55, and four at Hour complete, the last tone lower and longer so the end of the hour cannot be mistaken for a mid-hour boundary even if the first tones are masked by room noise. The checkbox label now states the counts, so the code is learned from the page, not from a manual. Second defect in the same observer, same class as the run-1853 Reset chime: on a reload that restores a running or paused hour mid-segment, the first render replaces the Ready line with the restored segment, and the observer treated that load render as a boundary, flashing the outline and chiming if the browser had form-restored the checkbox as ticked, announcing a transition that never happened. The observer now ignores changes until the load render has settled, while still tracking the current label, so the first real boundary after a restore chimes normally. Verified in a stubbed-DOM harness: restore into Segment 3 with the chime ticked produces no tones and no flash; Segment 2, 3, 4, and Hour complete then produce one, two, three, and four oscillators respectively, with the wake lock released at completion. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 <section id="run-1857-audit"><p><b>Run 1857 audit: an interrupted chime could sound minutes late and announce the wrong boundary.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Run 1856 made the chime count the boundary (one tone at 0:10, two at 0:40, three at 0:55, four at 1:00), which makes a late chime actively misleading rather than merely useless: beep() called audio.resume() and then scheduled its oscillators immediately, but on a suspended or interrupted AudioContext (a phone call, a system audio interruption, an OS-level mute) currentTime is frozen, so the tones sat scheduled at a frozen timestamp and played whenever sound eventually returned. A two-tone chime for the 0:40 boundary surfacing at 0:47, when the call ended, tells a solo instructor circulating among twelve campers that Segment 3 just started, seven minutes after it did, and the run-of-show they act on is wrong in the direction of rushing the verdict segment. beep() now schedules tones only on a running context: if the context is not running it requests resume and re-enters only when resume resolves within two seconds of the boundary; a resume that lands later drops the tone entirely, because the flash and the segment label still carry the boundary and silence beats a stale count. The timer copy states the rule where the instructor reads it. Verified in a stubbed harness: a running context schedules the counted tones immediately; a suspended context whose resume resolves at once schedules them; a suspended context whose resume resolves after the two-second window schedules nothing. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 <section id="run-1858-audit"><p><b>Run 1858 audit: the interrupted-chime deadline reset itself on every retry.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Run 1857 dropped a boundary tone when the AudioContext stayed suspended or interrupted past two seconds, but beep() took a fresh askedAt timestamp on every re-entry: if resume() resolved quickly while the context still was not running, as an interrupted context can during a phone call, beep(n) re-entered, reset the two-second window, and asked again, so the deadline never expired and the counted tone could still sound minutes late and announce the wrong segment, the exact failure run 1857 meant to close. beep() now carries the original boundary timestamp through every retry, spaces retries a quarter second apart so a stuck context is not hammered with resume calls, and returns once two seconds have passed, however many resume attempts resolve in between. Timer copy states that repeated resume attempts share the same two-second deadline. Verified in a stubbed harness: a context whose resume resolves immediately but never reaches running produces zero oscillators and stops retrying after the deadline, a context that reaches running within the window still sounds the counted tones, and a running context is unchanged. Scores: 1) 9.0 2) 9.0 3) 9.0 4) 9.0 5) 9.0 6) 8.3. Item 6 unchanged: the remaining points still belong to pilot and field proof, and the run-1601 structural question remains Ray's call. No score inflation. Convergence not reached.</p></section>
+<section id="run-1859-audit"><p><b>Run 1859 audit: unticking the chime or tapping Reset could not stop a boundary tone already in flight.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. The chime change handler returned immediately when the box was unticked, and Reset only released the wake lock, so neither action touched a tone already scheduled (the four-tone hour-complete chime runs about a second) or one waiting out the run-1858 two-second resume-retry window after an interruption. An instructor who unticked the box because the room needed quiet, or reset a botched start at a boundary, could still hear the counted tones announce a segment of the old hour. beep() now carries a generation counter: unticking or Reset bumps the generation, which drops any pending retry, and stops every oscillator still scheduled or sounding. Timer copy states that no tone sounds after the instructor has asked for quiet or restarted the hour. Verified in a stubbed harness: a scheduled three-tone boundary stops all three oscillators on untick; a retry pending through an interrupted context produces zero oscillators after Reset even when the context recovers inside the window; an untouched boundary still sounds its counted tones. Timer JS syntax-checked with node (both scripts). Scores: 1) 9.0 2) 9.0 3) 9.0 4) 9.0 5) 9.0 6) 8.3. Item 6 unchanged: the remaining points still belong to pilot and field proof, and the run-1601 structural question remains Ray's call. No score inflation. Convergence not reached.</p></section>
 
 
 
