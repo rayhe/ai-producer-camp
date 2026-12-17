@@ -1956,23 +1956,25 @@
         .lesson-timer.lt-flash{outline:3px solid var(--ink);outline-offset:2px}
         @media print{.lesson-timer .lt-chime{display:none !important}}
       </style>
-      <label class="lt-chime"><input type="checkbox" id="lt-chime"> Chime at segment changes, so the instructor hears 0:10, 0:40, 0:55, and 1:00 without watching the screen</label>
+      <label class="lt-chime"><input type="checkbox" id="lt-chime"> Chime at segment changes, one tone at 0:10, two at 0:40, three at 0:55, and four at 1:00, so the instructor knows which boundary it is by ear, without watching the screen</label>
       <script>
       (function(){
         var box=document.getElementById("lesson-timer"), seg=document.getElementById("lt-seg"),
             toggle=document.getElementById("lt-toggle"), reset=document.getElementById("lt-reset"),
             chime=document.getElementById("lt-chime"), audio=null, lock=null, wantLock=false, last=seg.textContent;
-        function beep(){
+        function beep(n){
           try{
             if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
             if(audio.state!=="running") audio.resume().catch(function(){});
-            [660,880].forEach(function(f,i){
+            var tones=[660,880,1100,660].slice(0,n||2);
+            tones.forEach(function(f,i){
+              var lastTone=(n===4 && i===3), dur=lastTone?0.42:0.18;
               var o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.18;
               o.frequency.value=f; o.type="sine";
               g.gain.setValueAtTime(0.0001,t);
               g.gain.exponentialRampToValueAtTime(0.12,t+0.02);
-              g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
-              o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.18);
+              g.gain.exponentialRampToValueAtTime(0.0001,t+dur-0.02);
+              o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur);
             });
           }catch(e){}
         }
@@ -1985,14 +1987,18 @@
           }).catch(function(){});
         }
         function unwake(){ wantLock=false; if(lock){ lock.release().catch(function(){}); lock=null; } }
+        var booted=false;
+        setTimeout(function(){ booted=true; },0);
         new MutationObserver(function(){
           var now=seg.textContent;
           if(now===last) return;
           last=now;
+          if(!booted) return;
           if(now.indexOf("Ready.")===0 || now.indexOf("Segment 1 of 4")===0) return;
           box.classList.add("lt-flash");
           setTimeout(function(){ box.classList.remove("lt-flash"); },1200);
-          if(chime.checked) beep();
+          var tones=now.indexOf("Segment 2 of 4")===0?1:now.indexOf("Segment 3 of 4")===0?2:now.indexOf("Segment 4 of 4")===0?3:4;
+          if(chime.checked) beep(tones);
           if(now.indexOf("Hour complete.")===0) unwake();
         }).observe(seg,{childList:true,characterData:true,subtree:true});
         chime.addEventListener("change",function(){
@@ -3571,6 +3577,7 @@
 <section id="run-1853-audit"><p><b>Run 1853 audit: the lesson timer chimed on Reset, its wake lock could leak past a quick pause, and the chime could be born suspended.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Three defects in the shipped timer code, each checked against the actual script rather than the audit prose. First, Reset re-renders the segment line to Segment 1, and the mutation observer treated that as a segment change: resetting after Hour complete, or mid-hour to restart a botched start, flashed the outline and played the chime if it was enabled, announcing a boundary that never happened. Segment 1 is only ever entered at page load or Reset, never during the hour, so the observer now ignores it. Second, the wake lock request is asynchronous: starting the hour and pausing within the request window ran the release path while no lock existed yet, then the pending request resolved and assigned a held lock that nothing released, keeping the screen awake through the self-directed block; repeated visibility returns could also stack locks. The script now tracks lock intent, releases a late-arriving lock when intent is off, and never holds two. Third, the chime AudioContext was first created at the 0:10 segment change, ten minutes after the last user gesture, where Chrome autoplay policy can leave it suspended and silent; enabling the chime checkbox now creates and resumes the context inside that click, so the first segment chime can actually sound. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 <section id="run-1854-audit"><p><b>Run 1854 audit: a reload mid-lesson reset the clock to zero, and the wake lock never came back after the system took it.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Three defects in the shipped timer code, each checked against the actual script. First, the timer kept its state only in page memory: an accidental reload, a browser tab discard, or a crash at minute 35 put the clock back at 0:00 with no record of where the hour stood, and the solo instructor would be doing exactly the clock math the timer exists to remove, in front of twelve campers. The timer now saves its start time and elapsed seconds on every start, pause, reset, and completion, and restores them on load: a running hour resumes running at the right minute and re-acquires the screen wake lock, a paused hour comes back paused with Resume showing, a completed hour stays complete, and a saved state older than three hours is discarded so yesterday's lesson never resurrects. Second, the wake lock script never listened for the system releasing the lock on its own, which happens when the tab hides or the battery saver steps in: the held reference stayed set, so the visibility-return path, which only requests a lock when none is held, silently did nothing and the screen could sleep for the rest of the hour despite the run 1851 claim. The script now clears its reference on the lock's release event, so returning to the tab requests a fresh lock. Third, the chime only resumed its AudioContext from the suspended state; an interrupted context, the state iOS uses after a call or alarm, would stay silent at the next segment boundary. Both the chime and the checkbox now resume from any non-running state. The timer copy now tells the instructor the clock restores after a reload and that the chime box needs a fresh tick after one, because browsers only allow sound after a tap. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 <section id="run-1855-audit"><p><b>Run 1855 audit: pausing after the hour ended left a Resume button past 60:00, and a reload then erased the hour.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. One defect chain in the shipped lesson timer, reproduced in a stubbed-DOM harness before any edit. Browsers throttle timers in background tabs, so if the instructor tabs away near the end of the hour and returns after it, the 250ms tick may not have fired yet; tapping Pause in that window added the full overrun to elapsed (3700 seconds in the harness), set the button to Resume, and saved the over-hour state, because the completion branch in render only ran while the clock was still running. The display read 60:00 and Hour complete, but the live button offered Resume past the end of the hour. Worse, the restore path rejected any saved elapsed over 3600, so reloading the page after that pause discarded the state and reset the clock to 0:00, undoing the run-1854 restore guarantee in exactly the distracted-return case it was built for. A second edge in the same state code: a saved start timestamp in the future (device clock moved back) restored as a running clock at or below zero. Fix: render now completes the hour whenever elapsed reaches 3600, running or paused; the pause handler caps elapsed at 3600 before saving; restore clamps an over-hour elapsed to a completed hour instead of discarding it, and treats a future or non-numeric start as paused at the saved elapsed; the rendered time is floored at zero. Timer copy now states the guarantee: pausing after the hour has already ended lands on Hour complete, never a Resume button past 60:00. Harness after the fix: pause at 61:40 lands on Hour complete with the button disabled and saved elapsed 3600; reload of an over-hour saved state restores Hour complete; a future start restores paused at the saved minute with Resume; running restore at 35:00 and ordinary pause/resume inside the hour are unchanged. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
+<section id="run-1856-audit"><p><b>Run 1856 audit: every segment boundary chimed the same two tones, so the instructor heard a boundary but not which one.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. The chime label promised the instructor would hear 0:10, 0:40, 0:55, and 1:00 without watching the screen, but beep() played the identical 660/880 two-tone pattern at all four boundaries: a solo instructor mid-circulation with twelve campers heard that something changed and still had to look at the display, or keep a mental count of chimes, to know whether main work was starting or the close-and-file segment was. The chime now counts the boundary: one tone entering Segment 2 at 0:10, two entering Segment 3 at 0:40, three entering Segment 4 at 0:55, and four at Hour complete, the last tone lower and longer so the end of the hour cannot be mistaken for a mid-hour boundary even if the first tones are masked by room noise. The checkbox label now states the counts, so the code is learned from the page, not from a manual. Second defect in the same observer, same class as the run-1853 Reset chime: on a reload that restores a running or paused hour mid-segment, the first render replaces the Ready line with the restored segment, and the observer treated that load render as a boundary, flashing the outline and chiming if the browser had form-restored the checkbox as ticked, announcing a transition that never happened. The observer now ignores changes until the load render has settled, while still tracking the current label, so the first real boundary after a restore chimes normally. Verified in a stubbed-DOM harness: restore into Segment 3 with the chime ticked produces no tones and no flash; Segment 2, 3, 4, and Hour complete then produce one, two, three, and four oscillators respectively, with the wake lock released at completion. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 
 
 <section id="scanner-replug-fix"><p><b>Flagged and fixed in this pass.</b> The §08 equipment card states the flatbed scanner's cable "re-plugs into the laptop each morning," but the §04 day-grid 8:45 prep row, the canonical daily morning motion, named no step that performs it: Session Zero Hour 4 plugs the scanner in once, and the instructor laptop then leaves at every dismissal and arrives anew each morning, so the Day 1 scan-tab demo and the daily 11:15 pickup scans would have run on a cable nobody re-seated. The 8:45 row now names the re-plug at the door table as a staffed morning motion. Defect quoted: "its cable re-plugs into the laptop each morning".</p></section>
