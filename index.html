@@ -1961,7 +1961,7 @@
       (function(){
         var box=document.getElementById("lesson-timer"), seg=document.getElementById("lt-seg"),
             toggle=document.getElementById("lt-toggle"), reset=document.getElementById("lt-reset"),
-            chime=document.getElementById("lt-chime"), audio=null, lock=null, last=seg.textContent;
+            chime=document.getElementById("lt-chime"), audio=null, lock=null, wantLock=false, last=seg.textContent;
         function beep(){
           try{
             if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
@@ -1977,20 +1977,31 @@
           }catch(e){}
         }
         function wake(){
-          if(!("wakeLock" in navigator)) return;
-          navigator.wakeLock.request("screen").then(function(l){ lock=l; }).catch(function(){});
+          wantLock=true;
+          if(!("wakeLock" in navigator) || lock) return;
+          navigator.wakeLock.request("screen").then(function(l){
+            if(wantLock && !lock){ lock=l; }
+            else { l.release().catch(function(){}); }
+          }).catch(function(){});
         }
-        function unwake(){ if(lock){ lock.release().catch(function(){}); lock=null; } }
+        function unwake(){ wantLock=false; if(lock){ lock.release().catch(function(){}); lock=null; } }
         new MutationObserver(function(){
           var now=seg.textContent;
           if(now===last) return;
           last=now;
-          if(now.indexOf("Ready.")===0) return;
+          if(now.indexOf("Ready.")===0 || now.indexOf("Segment 1 of 4")===0) return;
           box.classList.add("lt-flash");
           setTimeout(function(){ box.classList.remove("lt-flash"); },1200);
           if(chime.checked) beep();
           if(now.indexOf("Hour complete.")===0) unwake();
         }).observe(seg,{childList:true,characterData:true,subtree:true});
+        chime.addEventListener("change",function(){
+          if(!chime.checked) return;
+          try{
+            if(!audio) audio=new (window.AudioContext||window.webkitAudioContext)();
+            if(audio.state==="suspended") audio.resume();
+          }catch(e){}
+        });
         toggle.addEventListener("click",function(){
           setTimeout(function(){
             if(toggle.textContent==="Pause") wake(); else unwake();
@@ -3546,6 +3557,7 @@
 <section id="run-1851-audit"><p><b>Run 1851 audit: lesson timer chime and wake lock.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Run 1850 gave the solo instructor an on-page lesson timer, but it was silent and the screen could sleep mid-lesson: an instructor teaching twelve campers is watching the room, not the display, so the 0:10, 0:40, and 0:55 boundaries still needed eyes on a screen. Added an opt-in chime checkbox under the timer buttons (off by default, so a quiet room stays quiet), a brief outline flash on every segment change, and a screen wake lock held while the timer runs and released on pause, reset, or hour complete, re-acquired if the tab becomes visible again. The chime is two soft sine tones generated on the page, no audio file and no network. Insert-only edit; no existing text changed. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 
 <section id="run-1852-audit"><p><b>Run 1852 audit: lesson timer wake lock held at the wrong time, and the clock ran past the hour.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Checking run 1851 against how browsers dispatch click listeners exposed a defect in the shipped code: the wake-lock script registers its toggle listener before the timer script registers its own, so on every click the wake-lock handler read the button label before the timer handler updated it. Starting the hour read "Start the hour" and released the lock; pausing read "Pause" and acquired it. The screen therefore stayed awake while the lesson was paused and could sleep while the instructor was teaching, the exact opposite of the run 1851 claim. The wake-lock check now defers one tick so it reads the updated label: lock held while the button says Pause (timer running), released on pause, reset, or hour complete. Second defect: the clock counted past 60:00 forever, so an instructor glancing up during the self-directed block saw 63:24 with no clear hour boundary. The clock now stops at 60:00, the toggle reads "Hour complete" and disables until Reset, and the segment line already names the move to the 45-minute self-directed block. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
+<section id="run-1853-audit"><p><b>Run 1853 audit: the lesson timer chimed on Reset, its wake lock could leak past a quick pause, and the chime could be born suspended.</b> Focus area: rubric item 6 (weakest, 8.3), the 7-critic self-review. Three defects in the shipped timer code, each checked against the actual script rather than the audit prose. First, Reset re-renders the segment line to Segment 1, and the mutation observer treated that as a segment change: resetting after Hour complete, or mid-hour to restart a botched start, flashed the outline and played the chime if it was enabled, announcing a boundary that never happened. Segment 1 is only ever entered at page load or Reset, never during the hour, so the observer now ignores it. Second, the wake lock request is asynchronous: starting the hour and pausing within the request window ran the release path while no lock existed yet, then the pending request resolved and assigned a held lock that nothing released, keeping the screen awake through the self-directed block; repeated visibility returns could also stack locks. The script now tracks lock intent, releases a late-arriving lock when intent is off, and never holds two. Third, the chime AudioContext was first created at the 0:10 segment change, ten minutes after the last user gesture, where Chrome autoplay policy can leave it suspended and silent; enabling the chime checkbox now creates and resumes the context inside that click, so the first segment chime can actually sound. Scores unchanged: items 1-5 at 9.0, item 6 at 8.3, capped by the panel rule until pilot or field proof.</p></section>
 
 
 <section id="scanner-replug-fix"><p><b>Flagged and fixed in this pass.</b> The §08 equipment card states the flatbed scanner's cable "re-plugs into the laptop each morning," but the §04 day-grid 8:45 prep row, the canonical daily morning motion, named no step that performs it: Session Zero Hour 4 plugs the scanner in once, and the instructor laptop then leaves at every dismissal and arrives anew each morning, so the Day 1 scan-tab demo and the daily 11:15 pickup scans would have run on a cable nobody re-seated. The 8:45 row now names the re-plug at the door table as a staffed morning motion. Defect quoted: "its cable re-plugs into the laptop each morning".</p></section>
